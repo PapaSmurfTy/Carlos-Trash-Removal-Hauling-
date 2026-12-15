@@ -339,3 +339,12 @@ section { padding: 96px 0; }
 .special-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; color: #9fb3cf; margin: auto 0 18px; padding-top: 6px; }
 .special-meta strong { color: var(--orange); }
 #special-flag { margin-right: 10px; color: var(--orange); }
+
+/* Footer: login + credit */
+.footer-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.footer-login { padding: 6px 14px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; font-weight: 600; }
+.footer-login:hover { border-color: var(--orange); }
+.made-by { opacity: .8; }
+.made-by strong { color: var(--white); }
+.made-by:hover { opacity: 1; }
+.made-by:hover strong { color: var(--orange); }
