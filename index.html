@@ -76,7 +76,7 @@
 
 <div class="topbar">
   <div class="container">
-    <div><span class="dot" aria-hidden="true"></span>Open 7 days · 6AM–6PM · <span class="hide-sm">Free estimates on every job</span></div>
+    <div><span class="dot" aria-hidden="true"></span><a id="special-flag" href="#specials" hidden></a>Open 7 days · 6AM–6PM · <span class="hide-sm">Free estimates on every job</span></div>
     <div class="topbar-right">
       <a href="tel:9512502990">English: (951) 250-2990</a>
       <a href="tel:9093438793" lang="es">Español: (909) 343-8793</a>
@@ -158,6 +158,17 @@
       <li><svg><use href="#i-smile"/></svg>Service With a Smile</li>
     </ul>
   </div>
+
+  <!-- SPECIALS (managed in /admin, hidden when there are none) -->
+  <section class="specials" id="specials" hidden>
+    <div class="container">
+      <div class="section-head reveal in">
+        <p class="eyebrow dark">Limited-time deals</p>
+        <h2>Current specials</h2>
+      </div>
+      <div class="specials-grid" id="specials-grid"></div>
+    </div>
+  </section>
 
   <!-- SERVICES -->
   <section id="services">
@@ -267,7 +278,7 @@
         <h2>Before &amp; after</h2>
         <p>Drag the slider to see the difference. These are actual Carlos Trash Removal jobs.</p>
       </div>
-      <div class="ba-grid">
+      <div class="ba-grid" id="work-grid">
         <figure class="ba reveal">
           <div class="ba-frame">
             <img src="img/work/after-1.webp" alt="After: side yard cleared to clean dirt" loading="lazy">
@@ -431,8 +442,8 @@
         </div>
       </div>
 
-      <form class="quote-form reveal" name="quote" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company">
-        <input type="hidden" name="form-name" value="quote">
+      <form class="quote-form reveal" name="quote" method="POST" action="/api/lead">
+        <input type="hidden" name="type" value="quote">
         <p class="hidden"><label>Leave this empty <input name="company"></label></p>
         <h3>Request a free estimate</h3>
         <p>We'll get back to you fast, usually the same day.</p>
@@ -492,8 +503,9 @@
       <div>
         <h4>Get specials &amp; deals</h4>
         <p style="margin:0">Sign up to hear about specials, sales, and events.</p>
-        <form class="newsletter" name="newsletter" method="POST" action="thanks.html" data-netlify="true">
-          <input type="hidden" name="form-name" value="newsletter">
+        <form class="newsletter" name="newsletter" method="POST" action="/api/lead">
+          <input type="hidden" name="type" value="newsletter">
+          <input type="text" name="company" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="sr-only" for="nl-email">Email</label>
           <input id="nl-email" name="email" type="email" placeholder="Your email" required>
           <button class="btn btn-primary" type="submit">Sign Up</button>

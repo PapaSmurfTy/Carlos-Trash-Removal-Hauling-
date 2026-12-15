@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1f3a">
+  <title>Admin | Carlos Trash Removal</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <!-- Login -->
+  <main id="login-view" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h13v12H1zM14 8h4l4 4v4h-8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <h1>Carlos Admin</h1>
+      <p class="muted">Leads, specials and work photos</p>
+      <label>Username<input name="username" autocomplete="username" required autocapitalize="none"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p class="error" id="login-error" hidden></p>
+      <button class="btn primary block" type="submit">Log In</button>
+    </form>
+  </main>
+
+  <!-- App -->
+  <div id="app-view" hidden>
+    <header class="top">
+      <div class="top-inner">
+        <strong>Carlos Admin</strong>
+        <nav class="tabs" role="tablist">
+          <button role="tab" data-tab="leads" aria-selected="true">Leads <span class="badge" id="new-count" hidden></span></button>
+          <button role="tab" data-tab="specials" aria-selected="false">Specials</button>
+          <button role="tab" data-tab="work" aria-selected="false">Work</button>
+        </nav>
+        <div class="top-actions">
+          <a class="btn ghost sm" href="/" target="_blank" rel="noopener">View site</a>
+          <button class="btn ghost sm" id="logout">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- LEADS -->
+      <section data-panel="leads">
+        <div class="panel-head">
+          <div>
+            <h2>Leads</h2>
+            <p class="muted" id="lead-summary"></p>
+          </div>
+          <button class="btn ghost sm" id="export">Export CSV</button>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="filters">
+          <input type="search" id="lead-search" placeholder="Search name, phone, address…">
+          <select id="lead-filter"><option value="">All statuses</option></select>
+          <select id="lead-source"><option value="">All sources</option><option>Quote request</option><option>Newsletter</option></select>
+        </div>
+        <div id="lead-list" class="lead-list"></div>
+      </section>
+
+      <!-- SPECIALS -->
+      <section data-panel="specials" hidden>
+        <div class="panel-head">
+          <div><h2>Specials</h2><p class="muted">Active specials show on the website right away, in their own section and in the top bar.</p></div>
+        </div>
+        <form id="special-form" class="card form">
+          <h3>Add a special</h3>
+          <label><span>Title <span class="req">*</span></span><input name="title" maxlength="80" required placeholder="e.g. $50 off full truck loads"></label>
+          <label>Description<textarea name="description" maxlength="400" placeholder="What's included, any conditions"></textarea></label>
+          <div class="row">
+            <label>Promo code (optional)<input name="code" maxlength="30" placeholder="SPRING50"></label>
+            <label>Ends on (optional)<input name="expires" type="date"></label>
+          </div>
+          <button class="btn primary" type="submit">Add Special</button>
+        </form>
+        <div id="special-list" class="list"></div>
+      </section>
+
+      <!-- WORK -->
+      <section data-panel="work" hidden>
+        <div class="panel-head">
+          <div><h2>Work &amp; results</h2><p class="muted">These show in the Before &amp; After section of the website. Newest first.</p></div>
+        </div>
+        <form id="work-form" class="card form">
+          <h3>Add a job</h3>
+          <label><span>Title <span class="req">*</span></span><input name="title" maxlength="80" required placeholder="e.g. Garage cleanout in Rialto"></label>
+          <label>Short caption<input name="caption" maxlength="200" placeholder="e.g. Full garage cleared in 2 hours"></label>
+          <div class="row">
+            <label class="drop">Before photo<input type="file" name="before" accept="image/*"><span class="preview" data-for="before">Tap to choose</span></label>
+            <label class="drop"><span>After photo <span class="req">*</span></span><input type="file" name="after" accept="image/*"><span class="preview" data-for="after">Tap to choose</span></label>
+          </div>
+          <p class="muted small">Add both for a before/after slider, or just an "after" photo for a single picture. Photos are shrunk automatically before upload.</p>
+          <p class="error" id="work-error" hidden></p>
+          <button class="btn primary" type="submit">Upload Job</button>
+        </form>
+        <div id="work-list" class="work-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

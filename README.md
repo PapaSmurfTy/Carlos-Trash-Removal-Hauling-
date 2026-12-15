@@ -1,10 +1,24 @@
-# Carlos Trash Removal & Hauling — website
+# Carlos Trash Removal & Hauling: website + admin
 
-Static site (HTML/CSS/JS, no build step). Rebuilt from carlostrashremoval.com.
+Hosted on Netlify: https://carlos-trash-removal.netlify.app
 
-- `index.html` – the landing page
-- `thanks.html` – shown after a form is sent
-- `img/` – photos; `img/work/` are real job photos, the rest were generated with Higgsfield
-- Forms use Netlify Forms (`data-netlify`). Deploy the repo to Netlify and set form notifications to Carlos's email.
+## What's here
+- `index.html`, `styles.css`, `main.js`: the public site (no build step)
+- `admin/`: Carlos's admin page at `/admin/` (leads CRM, specials, work photos)
+- `netlify/functions/api.mjs`: the backend for every `/api/*` route
+- `img/`: photos. `img/work/` are real job photos; the rest were generated with Higgsfield.
 
-Preview locally: `python3 -m http.server 8080` then open http://localhost:8080
+## Data
+Stored in Netlify Blobs (stores: `leads`, `content`, `media`, `ratelimits`).
+Quote and newsletter forms post to `/api/lead` and land in the CRM.
+
+## Login
+Set in Netlify environment variables, never in this repo:
+`ADMIN_USERNAME`, `ADMIN_PASSWORD`, `SESSION_SECRET`.
+Change the password in Netlify (Project configuration → Environment variables), then redeploy.
+
+## Deploy
+`npx netlify-cli deploy --prod --dir .`
+
+## Local
+`npx netlify-cli dev` then open http://localhost:8888/admin/

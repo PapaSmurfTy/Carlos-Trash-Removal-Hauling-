@@ -327,3 +327,15 @@ section { padding: 96px 0; }
 /* Keep grid children from forcing horizontal overflow on small screens */
 .hero .container > *, .about-grid > *, .faq-wrap > *, .contact-grid > *, .form-grid > * { min-width: 0; }
 .field input, .field textarea, .field select { width: 100%; min-width: 0; }
+
+/* Specials (from the admin page) */
+.specials { padding-bottom: 0; }
+.specials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 380px)); gap: 24px; }
+.special { position: relative; background: var(--navy-900); color: var(--white); border-radius: var(--radius); padding: 30px 26px 26px; box-shadow: var(--shadow-lg); overflow: hidden; display: flex; flex-direction: column; }
+.special::after { content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: rgba(255, 107, 26, .18); }
+.special-tag { align-self: flex-start; background: var(--orange); color: var(--navy-950); font: 800 .72rem var(--head); letter-spacing: .12em; text-transform: uppercase; padding: 5px 10px; border-radius: 6px; margin-bottom: 14px; }
+.special h3 { font-size: 1.5rem; margin-bottom: 8px; }
+.special p { color: #c8d5e8; }
+.special-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: .9rem; color: #9fb3cf; margin: auto 0 18px; padding-top: 6px; }
+.special-meta strong { color: var(--orange); }
+#special-flag { margin-right: 10px; color: var(--orange); }
