@@ -37,7 +37,7 @@ document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Specials managed in the admin page
-fetch('/api/specials').then((r) => r.ok ? r.json() : null).then((data) => {
+fetch('/api/specials', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((data) => {
   const list = data?.specials || [];
   if (!list.length) return;
   const fmt = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -59,7 +59,7 @@ fetch('/api/specials').then((r) => r.ok ? r.json() : null).then((data) => {
 }).catch(() => {});
 
 // Before & after jobs managed in the admin page
-fetch('/api/work').then((r) => r.ok ? r.json() : null).then((data) => {
+fetch('/api/work', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).then((data) => {
   if (!data) return;
   const grid = document.getElementById('work-grid');
   grid.innerHTML = data.work.map((w) => w.before ? `

@@ -270,9 +270,9 @@ export default async (req, context) => {
     // Public
     if (first === 'lead' && req.method === 'POST') return await createLead(req, context);
     if (first === 'specials' && req.method === 'GET')
-      return json({ specials: activeSpecials(await getSpecials()).map(({ id, title, description, code, expires }) => ({ id, title, description, code, expires })) }, 200, { 'cache-control': 'public, max-age=60' });
+      return json({ specials: activeSpecials(await getSpecials()).map(({ id, title, description, code, expires }) => ({ id, title, description, code, expires })) }, 200, { 'cache-control': 'no-store', 'netlify-cdn-cache-control': 'no-store' });
     if (first === 'work' && req.method === 'GET')
-      return json({ work: await getWork() }, 200, { 'cache-control': 'public, max-age=60' });
+      return json({ work: await getWork() }, 200, { 'cache-control': 'no-store', 'netlify-cdn-cache-control': 'no-store' });
     if (first === 'media' && req.method === 'GET' && rest[0]) {
       const res = await media().getWithMetadata(rest[0], { type: 'arrayBuffer' });
       if (!res) return new Response('Not found', { status: 404 });
